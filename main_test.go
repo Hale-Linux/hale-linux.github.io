@@ -89,3 +89,72 @@ func unescape(s string) string {
 	}
 	return s
 }
+
+// front builds the site with the given state and returns both front pages.
+func front(t *testing.T, r Release) map[string]string {
+	t.Helper()
+	docs := os.Getenv("HALE_DOCS")
+	if docs == "" {
+		docs = "../hale"
+	}
+	before := release
+	release = r
+	defer func() { release = before }()
+	out := filepath.Join(t.TempDir(), "site")
+	if err := build(docs, out); err != nil {
+		t.Fatal(err)
+	}
+	pages := map[string]string{}
+	for lang, file := range map[string]string{"en": "index.html", "tr": "tr/index.html"} {
+		raw, err := os.ReadFile(filepath.Join(out, file))
+		if err != nil {
+			t.Fatal(err)
+		}
+		pages[lang] = string(raw)
+	}
+	return pages
+}
+
+// What is not out is not promised, and one switch each brings it onto the page.
+func TestRelease(t *testing.T) {
+	const medium = "https://example.org/hale.iso"
+	for lang, text := range front(t, Release{Version: "9.9"}) {
+		if strings.Contains(text, medium) || strings.Contains(text, `id="later"`) {
+			t.Errorf("%s: the page offers what is not out", lang)
+		}
+		if n := strings.Count(text, `class="is-on"`); n != 1 {
+			t.Errorf("%s: %d things are said to be out, want only the system", lang, n)
+		}
+	}
+	for lang, text := range front(t, Release{Version: "9.9", Download: medium, Updates: true, Design: true, Panel: true, Apps: true}) {
+		if n := strings.Count(text, `href="`+medium+`"`); n != 2 {
+			t.Errorf("%s: %d links to the medium, want 2", lang, n)
+		}
+		if n := strings.Count(text, `class="is-on"`); n != 3 {
+			t.Errorf("%s: %d things are said to be out, want 3", lang, n)
+		}
+		if !strings.Contains(text, `id="later"`) {
+			t.Errorf("%s: the new features are missing", lang)
+		}
+	}
+}
+
+func TestFrontPage(t *testing.T) {
+	outside := regexp.MustCompile(`<(?:img|script|link|source)[^>]*(?:src|href)="(?:https?:)?//`)
+	for lang, text := range front(t, release) {
+		if strings.Contains(text, "—") {
+			t.Errorf("%s: a dash that is not wanted", lang)
+		}
+		if strings.Contains(text, "{home}") {
+			t.Errorf("%s: a link was not filled in", lang)
+		}
+		if m := outside.FindString(text); m != "" {
+			t.Errorf("%s: asks another server: %s", lang, m)
+		}
+	}
+	for _, m := range moments {
+		if css, _ := os.ReadFile("assets/home.css"); !strings.Contains(string(css), "#pick-"+m.ID+":checked") {
+			t.Errorf("home.css does not show the moment %s", m.ID)
+		}
+	}
+}
