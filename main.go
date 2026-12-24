@@ -32,6 +32,8 @@ var documents = []struct{ File, Slug string }{
 	{"docs/install.md", "docs/install"},
 	{"docs/use.md", "docs/use"},
 	{"docs/memo.md", "docs/memo"},
+	{"docs/design.md", "docs/design"},
+	{"docs/apps.md", "docs/apps"},
 	{"docs/updates.md", "docs/updates"},
 	{"docs/faq.md", "docs/faq"},
 	{"docs/architecture.md", "docs/architecture"},

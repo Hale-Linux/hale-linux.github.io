@@ -5,11 +5,11 @@ package main
 var release = Release{
 	Version:  "0.2",
 	Download: "", // the address of the installation medium; the button appears once it is set
-	Updates:  false,
+	Updates:  true,
 
-	Design: false,
-	Panel:  false,
-	Apps:   false,
+	Design: true,
+	Panel:  true,
+	Apps:   true,
 }
 
 // Release says what is out. Whatever is off is told as being in preparation, or not told at all.
