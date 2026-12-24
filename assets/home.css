@@ -16,7 +16,7 @@
 .pitch{display:grid;grid-template-columns:minmax(0,33em) auto;justify-content:space-between;align-items:end;gap:30px 60px;margin-top:clamp(36px,4.4vw,72px);animation:rise 1s .3s cubic-bezier(.2,.8,.2,1) both}
 .pitch>p{font-size:clamp(19px,1.5vw,24px);line-height:1.45}
 .act{display:flex;align-items:center;gap:22px}
-.act p{font-size:16px;line-height:1.4}.act b{font-weight:600}
+.act p{font-size:16px;line-height:1.4}.act b{font-weight:600}.cut{max-width:23em}.cut:not([hidden]){display:block}
 .button{display:inline-block;flex:none;background:var(--text);color:var(--ground);font:700 clamp(21px,1.7vw,27px)/1 Bricolage,sans-serif;letter-spacing:-.02em;text-decoration:none;padding:.95em 1.35em;border-radius:99px;transition:background .2s,transform .2s}
 .button:hover{background:var(--accent);transform:translateY(-3px)}.button:active{transform:none}
 

@@ -133,13 +133,16 @@ func TestRelease(t *testing.T) {
 		if !strings.Contains(text, "9.9 <b>beta</b>") || !strings.Contains(text, "abc123") {
 			t.Errorf("%s: the version, its label or the sum is missing", lang)
 		}
-		if strings.Contains(text, "data-own") {
+		if strings.Contains(text, "data-own") || strings.Contains(text, `class="cut"`) {
 			t.Errorf("%s: a second address nobody gave", lang)
 		}
 	}
 	for lang, text := range front(t, Release{Version: "9.9", Download: medium, Own: own}) {
 		if n := strings.Count(text, `href="`+medium+`" data-own="`+own+`"`); n != 2 {
 			t.Errorf("%s: %d links know both addresses, want 2", lang, n)
+		}
+		if n := strings.Count(text, `<span class="cut" hidden>`); n != 2 {
+			t.Errorf("%s: %d times a word about networks that cut the first address, want 2", lang, n)
 		}
 	}
 }

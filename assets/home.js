@@ -67,9 +67,12 @@ function release() {
         text.innerHTML = hold.dataset.early;
     }
 }
-// Some networks do not let the storage's own address through. Hale's name is used instead as soon as it answers.
+// Some networks cut connections to the storage's own address, not every time. Hale's name is used instead as soon as it answers;
+// until then the page says what to do.
 for (const get of document.querySelectorAll("a[data-own]")) {
-    fetch(get.dataset.own, { method: "HEAD", mode: "no-cors" }).then(() => { get.href = get.dataset.own; }, () => {});
+    fetch(get.dataset.own, { method: "HEAD", mode: "no-cors" }).then(
+        () => { get.href = get.dataset.own; },
+        () => { get.parentElement.querySelector(".cut").hidden = false; });
 }
 
 const key = event => event.key === "Enter" || event.key === " ";
