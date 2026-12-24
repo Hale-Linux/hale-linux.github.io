@@ -51,6 +51,7 @@ type page struct {
 	Menu               []link
 	Body               template.HTML
 	Source             string
+	Release            Release
 }
 
 // T is the sentence in the language of the page.
@@ -105,7 +106,7 @@ func build(docs, out string) error {
 				return err
 			}
 		}
-		if err := write(pages, "home.html", out, page{Lang: lang, Home: base, URL: base, Other: other(base), Menu: menu}); err != nil {
+		if err := write(pages, "home.html", out, page{Lang: lang, Home: base, URL: base, Other: other(base), Menu: menu, Release: release}); err != nil {
 			return err
 		}
 	}
