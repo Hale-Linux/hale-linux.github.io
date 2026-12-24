@@ -1,0 +1,9 @@
+/* The colours of the ready designs, from the repository "design" (designs/*.json). The page wears one of them. */
+:root,[data-look=cam]{color-scheme:dark;--ground:#0C2730;--text:#DDF4F5;--accent:#5CE0D8;--ring:#A5FFF2;--sky-1:#062A38;--sky-2:#1A9AA6;--sky-3:#07323F}
+[data-look=gunbatimi]{color-scheme:dark;--ground:#2A1238;--text:#FFE8EE;--accent:#FF7E93;--ring:#FFD08A;--sky-1:#2B1150;--sky-2:#F0647A;--sky-3:#4A1540}
+[data-look=plak]{color-scheme:dark;--ground:#2B211B;--text:#F2DFBF;--accent:#F08A3C;--ring:#FFC15E;--sky-1:#3A1D12;--sky-2:#C65A22;--sky-3:#2A1710}
+[data-look=lavanta]{color-scheme:dark;--ground:#242138;--text:#E6E1F7;--accent:#CBA6F7;--ring:#F5C2E7;--sky-1:#2B2545;--sky-2:#9A7FC4;--sky-3:#3A2F5C}
+[data-look=nane]{color-scheme:light;--ground:#E9F6EE;--text:#1D3228;--accent:#1F7A54;--ring:#1F7A54;--sky-1:#E7F6ED;--sky-2:#7FD0A6;--sky-3:#E9F8EF}
+[data-look=kutup]{color-scheme:light;--ground:#E5EBF2;--text:#26303F;--accent:#2F6394;--ring:#2F6394;--sky-1:#E5EBF2;--sky-2:#A9BED6;--sky-3:#EEF2F7}
+[data-look=kagit]{color-scheme:light;--ground:#F4F3EF;--text:#1C1C1C;--accent:#3A3A3A;--ring:#1C1C1C;--sky-1:#F4F3EF;--sky-2:#D9D5CA;--sky-3:#F7F6F3}
+[data-look=fosfor]{color-scheme:dark;--ground:#050B07;--text:#A8F0B8;--accent:#39FF7A;--ring:#39FF7A;--sky-1:#050B07;--sky-2:#0F4A25;--sky-3:#060E09}

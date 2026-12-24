@@ -13,21 +13,33 @@ func (p page) Say(w words) template.HTML {
 	return template.HTML(strings.ReplaceAll(string(p.T(w.TR, w.EN)), "{home}", p.Home))
 }
 
-// A moment is one everyday sentence and what the screen shows after it. The names of the steps are
+// A look is one of the ready designs of Hale. The page can wear it: its colours are in assets/looks.css,
+// its picture, a real one, in assets/looks/.
+type look struct {
+	ID        string
+	Name, Ask words
+}
+
+func (page) Looks() []look { return looks }
+
+var looks = []look{
+	{"cam", words{"Cam", "Glass"}, words{"Deniz gibi olsun, camlar saydam dursun", "Make it feel like the sea, with glass windows"}},
+	{"gunbatimi", words{"Gün batımı", "Sunset"}, words{"Gün batımı renkleri istiyorum", "I want the colours of a sunset"}},
+	{"plak", words{"Plak", "Record"}, words{"Eski bir plak kapağına benzesin", "Make it look like an old record sleeve"}},
+	{"nane", words{"Nane", "Mint"}, words{"Açık ve ferah olsun, nane yeşili", "Light and fresh, in mint green"}},
+	{"lavanta", words{"Lavanta", "Lavender"}, words{"Lavanta tonları, çizgi yukarıda dursun", "Shades of lavender, with the bar at the top"}},
+	{"kutup", words{"Kutup", "Arctic"}, words{"Buz gibi, soğuk ve sade", "Cold and plain, like ice"}},
+	{"kagit", words{"Kağıt", "Paper"}, words{"Kâğıt gibi olsun, renk istemem", "Like paper, no colours please"}},
+	{"fosfor", words{"Fosfor", "Phosphor"}, words{"Eski yeşil ekranlar gibi yap", "Make it like the old green screens"}},
+}
+
+// A moment is one everyday sentence and what Memo does with it. The names of the steps are
 // those of the system, see internal/words in the repository "core".
 type moment struct {
 	ID                      string
 	Ask, Step, Answer, Note words
 	Asks                    bool // Memo stops here and waits for the person
 }
-
-type scene struct {
-	page
-	moment
-}
-
-// With puts a moment into the language of the page.
-func (p page) With(m moment) scene { return scene{p, m} }
 
 func (page) Moments() []moment { return moments }
 
@@ -78,6 +90,11 @@ var questions = []question{
 		words{"Ücretsiz mi?", "Is it free?"},
 		words{"Evet, Hale için para ödemezsin. Memo’yu da ücretsiz kullanabilirsin. İstersen ona kendi yapay zekâ hesabını bağlarsın; o zaman yalnızca o hizmetin ücretini ödersin.",
 			"Yes, you don’t pay for Hale. Memo can be used for free as well. If you prefer, you connect an AI account of your own, and then you pay only what that service charges."},
+	},
+	{
+		words{"Beta ne demek?", "What does beta mean?"},
+		words{"Hale gelişmeye devam ediyor: pürüzlerle karşılaşabilirsin, düzeltmeler güncellemeyle kendiliğinden gelir. Bir kez kurman yeter, yeni sürüm için yeniden kurmazsın. Önemli dosyalarının bir yedeği yine de olsun.",
+			"Hale is still growing: you may meet rough edges, and the corrections arrive as updates by themselves. You install it once, never again for a new version. Do keep a copy of your important files."},
 	},
 	{
 		words{"Kurarken dosyalarım silinir mi?", "Will installing it delete my files?"},

@@ -115,26 +115,23 @@ func front(t *testing.T, r Release) map[string]string {
 	return pages
 }
 
-// What is not out is not promised, and one switch each brings it onto the page.
+// The version stands on the page with its label, and the button only when there is something to download.
 func TestRelease(t *testing.T) {
 	const medium = "https://example.org/hale.iso"
 	for lang, text := range front(t, Release{Version: "9.9"}) {
-		if strings.Contains(text, medium) || strings.Contains(text, `id="later"`) {
+		if strings.Contains(text, medium) || strings.Contains(text, "SHA-256") {
 			t.Errorf("%s: the page offers what is not out", lang)
 		}
-		if n := strings.Count(text, `class="is-on"`); n != 1 {
-			t.Errorf("%s: %d things are said to be out, want only the system", lang, n)
+		if strings.Contains(text, "<b>") {
+			t.Errorf("%s: a label nobody asked for", lang)
 		}
 	}
-	for lang, text := range front(t, Release{Version: "9.9", Download: medium, Updates: true, Design: true, Panel: true, Apps: true}) {
+	for lang, text := range front(t, Release{Version: "9.9", Stage: "beta", Download: medium, Sum: "abc123"}) {
 		if n := strings.Count(text, `href="`+medium+`"`); n != 2 {
 			t.Errorf("%s: %d links to the medium, want 2", lang, n)
 		}
-		if n := strings.Count(text, `class="is-on"`); n != 3 {
-			t.Errorf("%s: %d things are said to be out, want 3", lang, n)
-		}
-		if !strings.Contains(text, `id="later"`) {
-			t.Errorf("%s: the new features are missing", lang)
+		if !strings.Contains(text, "9.9 <b>beta</b>") || !strings.Contains(text, "abc123") {
+			t.Errorf("%s: the version, its label or the sum is missing", lang)
 		}
 	}
 }
@@ -152,9 +149,13 @@ func TestFrontPage(t *testing.T) {
 			t.Errorf("%s: asks another server: %s", lang, m)
 		}
 	}
-	for _, m := range moments {
-		if css, _ := os.ReadFile("assets/home.css"); !strings.Contains(string(css), "#pick-"+m.ID+":checked") {
-			t.Errorf("home.css does not show the moment %s", m.ID)
+	css, _ := os.ReadFile("assets/looks.css")
+	for _, l := range looks {
+		if !strings.Contains(string(css), "[data-look="+l.ID+"]") {
+			t.Errorf("looks.css has no colours for %s", l.ID)
+		}
+		if _, err := os.Stat("assets/looks/" + l.ID + ".webp"); err != nil {
+			t.Error(err)
 		}
 	}
 }

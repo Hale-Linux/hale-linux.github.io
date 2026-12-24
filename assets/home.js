@@ -1,31 +1,45 @@
-// The two things that move on the front page: the desktop at the top, played once, and the ring that is held.
-// Without this script the desktop stands in its last state and says the same.
+// The two things that answer on the front page: the sentences that repaint it, and the ring that is held.
+// Without this script the page stands in its first design and says the same.
 "use strict";
-const wait = ms => new Promise(done => setTimeout(done, ms));
-
-const stage = document.getElementById("stage"), typed = document.getElementById("typed"), again = document.getElementById("again");
+const root = document.documentElement, desk = document.getElementById("desk"), deskName = document.getElementById("desk-name");
+const wishes = [...document.querySelectorAll(".wishes button")];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-async function play() {
-    again.hidden = true;
-    typed.textContent = "";
-    stage.dataset.phase = "typing";
-    await wait(900);
-    for (const letter of stage.querySelector(".wish").textContent) {
-        typed.textContent += letter;
-        await wait(45 + Math.random() * 45);
+const picture = look => `/assets/looks/${look}.webp`;
+
+function wear(button) {
+    root.dataset.look = button.dataset.look;
+    desk.src = picture(button.dataset.look);
+    deskName.textContent = button.dataset.name;
+    wishes.forEach(b => b.setAttribute("aria-pressed", b === button));
+    document.querySelector("meta[name=theme-color]").content = getComputedStyle(root).getPropertyValue("--ground").trim();
+}
+// The newest choice wins: a picture that arrives late must not bring an older one back.
+let newest;
+async function choose(button) {
+    newest = button;
+    const next = new Image();
+    next.src = picture(button.dataset.look);
+    await next.decode().catch(() => {});
+    if (newest !== button) {
+        return;
     }
-    await wait(600);
-    typed.textContent = typed.dataset.work;
-    stage.dataset.phase = "working";
-    await wait(3600);
-    typed.textContent = typed.dataset.done;
-    stage.dataset.phase = "done";
-    again.hidden = false;
+    try { sessionStorage.setItem("look", button.dataset.look); } catch { /* the choice then ends with this page */ }
+    if (!document.startViewTransition || still.matches) {
+        wear(button);
+        return;
+    }
+    const at = button.getBoundingClientRect();
+    root.style.setProperty("--x", `${at.x + at.width / 2}px`);
+    root.style.setProperty("--y", `${at.y + at.height / 2}px`);
+    document.startViewTransition(() => wear(button));
 }
-if (!still.matches) {
-    play();
+wishes.forEach(button => button.addEventListener("click", () => choose(button)));
+const kept = wishes.find(button => button.dataset.look === root.dataset.look);
+if (kept) {
+    wear(kept);
+} else {
+    wear(wishes[0]);
 }
-again.addEventListener("click", () => play().then(() => again.focus({preventScroll: true})));
 
 const hold = document.getElementById("hold"), text = document.getElementById("hold-text");
 let timer = 0;
@@ -34,14 +48,14 @@ function press() {
         return;
     }
     hold.classList.add("held");
-    text.textContent = hold.dataset.idle;
+    text.innerHTML = hold.dataset.idle;
     timer = setTimeout(() => {
         timer = 0;
         hold.classList.replace("held", "done");
-        text.textContent = hold.dataset.done;
+        text.innerHTML = hold.dataset.done;
         setTimeout(() => {
             hold.classList.remove("done");
-            text.textContent = hold.dataset.idle;
+            text.innerHTML = hold.dataset.idle;
         }, 5000);
     }, 2000);
 }
@@ -50,7 +64,7 @@ function release() {
         clearTimeout(timer);
         timer = 0;
         hold.classList.remove("held");
-        text.textContent = hold.dataset.early;
+        text.innerHTML = hold.dataset.early;
     }
 }
 const key = event => event.key === "Enter" || event.key === " ";

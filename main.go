@@ -98,7 +98,7 @@ func build(docs, out string) error {
 			if err != nil {
 				return fmt.Errorf("%s: %w", file, err)
 			}
-			p := page{Lang: lang, Title: title, About: about, Home: base, URL: base + d.Slug + "/", Other: other(base) + d.Slug + "/", Body: body, Source: source + file}
+			p := page{Lang: lang, Title: title, About: about, Home: base, URL: base + d.Slug + "/", Other: other(base) + d.Slug + "/", Body: body, Source: source + file, Release: release}
 			menu = append(menu, link{title, p.URL})
 			all = append(all, p)
 		}
@@ -112,7 +112,7 @@ func build(docs, out string) error {
 			return err
 		}
 	}
-	if err := write(pages, "lost.html", out, page{Lang: "en", Home: "/", URL: "/404.html"}); err != nil {
+	if err := write(pages, "lost.html", out, page{Lang: "en", Home: "/", URL: "/404.html", Release: release}); err != nil {
 		return err
 	}
 	if err := os.CopyFS(filepath.Join(out, "assets"), os.DirFS("assets")); err != nil {
