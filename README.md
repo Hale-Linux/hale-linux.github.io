@@ -13,3 +13,7 @@ with *Run workflow* under *Actions*.
     go test .         # every link and every heading that a link names
 
 The fonts are under the SIL Open Font License, see `assets/fonts`.
+
+## Licence
+
+GPL-3.0-or-later, see `LICENSE`. The texts and pictures are under CC BY-SA 4.0.
