@@ -15,6 +15,7 @@ type Release struct {
 	Version  string
 	Stage    string // "beta", or empty for a version without such a label
 	Download string // address of the medium; the button appears once it is set
+	Own      string // the same under Hale's own name; the page takes this one as soon as it answers
 	Size     words
 	Sum      string // SHA-256 of the medium
 }
