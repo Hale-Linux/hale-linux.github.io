@@ -1,0 +1,24 @@
+name: Site
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+  # the documents live in the repository "hale" and change without a push here
+  schedule: [{ cron: "17 */6 * * *" }]
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with: { repository: Hale-Linux/hale, path: build-docs }
+      - uses: actions/setup-go@v6
+        with: { go-version-file: go.mod }
+      - run: HALE_DOCS="$PWD/build-docs" go test .
+      - run: go run . -docs build-docs -out build
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: build }
+      - id: deploy
+        uses: actions/deploy-pages@v4

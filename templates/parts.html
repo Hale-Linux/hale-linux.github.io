@@ -1,0 +1,30 @@
+{{define "head"}}<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{if .Title}}{{.Title}} · Hale{{else}}{{.T "Hale: önce sana soran bir Linux" "Hale: a Linux that asks you first"}}{{end}}</title>
+<meta name="description" content="{{if .About}}{{.About}}{{else}}{{.T "Ne istediğini kendi sözlerinle yazarsın, yardımcın yapar. Sisteme dokunan her iş önce sana sorulur." "Say what you want in your own words and the assistant does it. Whatever touches the system is put to you first."}}{{end}}">
+<meta name="theme-color" content="#1A1C1F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E3E6E6" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="/assets/hale.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/schibsted-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+{{if .Other}}<link rel="alternate" hreflang="{{if eq .Lang "tr"}}en{{else}}tr{{end}}" href="{{.Other}}">{{end}}
+</head>{{end}}
+
+{{define "top"}}<a class="skip" href="#main">{{.T "İçeriğe geç" "Skip to the content"}}</a>
+<header class="top">
+<a class="mark" href="{{.Home}}" aria-label="Hale"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="29.5" r="20.5" fill="none" stroke="#B08D57" stroke-width="5"/><path d="M1 52.5h62v5H1z" fill="currentColor"/></svg>Hale</a>
+<nav aria-label="{{.T "Sayfalar" "Pages"}}">
+<a href="{{.Home}}docs/use/">{{.T "Belgeler" "Documents"}}</a>
+<a href="https://github.com/Hale-Linux">GitHub</a>
+{{if .Other}}<a class="tongue" lang="{{if eq .Lang "tr"}}en{{else}}tr{{end}}" href="{{.Other}}">{{.T "English" "Türkçe"}}</a>{{end}}
+</nav>
+</header>{{end}}
+
+{{define "foot"}}<footer>
+<p>{{.T "Hale özgür yazılımların üstünde durur: Fedora, KDE Plasma ve Linux. Onların bir parçası değildir." "Hale stands on free software: Fedora, KDE Plasma and Linux. It is not part of any of them."}}</p>
+<p><a href="{{.Home}}docs/security/">{{.T "Güvenlik" "Security"}}</a> <a href="{{.Home}}docs/licence/">{{.T "Lisans" "Licence"}}</a> <a href="{{.Home}}docs/contributing/">{{.T "Katkı" "Contributing"}}</a></p>
+</footer>{{end}}

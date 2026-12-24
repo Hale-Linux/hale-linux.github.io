@@ -1,0 +1,18 @@
+{{template "head" .}}
+<body class="paper">
+{{template "top" .}}
+<div class="desk">
+<nav class="shelf" aria-label="{{.T "Belgeler" "Documents"}}">
+<details open><summary>{{.T "Belgeler" "Documents"}}</summary>
+<ul>{{$here := .URL}}{{range .Menu}}<li><a href="{{.URL}}"{{if eq .URL $here}} aria-current="page"{{end}}>{{.Title}}</a></li>{{end}}</ul>
+</details>
+<script>if(matchMedia("(max-width:860px)").matches)document.querySelector(".shelf details").open=false</script>
+</nav>
+<main id="main" class="text">
+{{.Body}}
+<p class="source"><a href="{{.Source}}">{{.T "Bu sayfayı GitHub'da düzelt" "Correct this page on GitHub"}}</a></p>
+</main>
+</div>
+{{template "foot" .}}
+</body>
+</html>

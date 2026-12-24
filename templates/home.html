@@ -1,0 +1,57 @@
+{{template "head" .}}
+<body class="home">
+{{if eq .Lang "en"}}<script>try{if(!document.referrer.startsWith(location.origin)&&/^tr/i.test(navigator.language))location.replace("/tr/")}catch(e){}</script>{{end}}
+{{template "top" .}}
+<main id="main">
+
+<section class="sky">
+<div class="halo" aria-hidden="true"></div>
+<h1>{{.T "Söyle, yapsın.<br>Ama önce sorsun." "Say it, it is done.<br>But first, it asks."}}</h1>
+<p class="lead">{{.T "Hale, masaüstü ve dizüstü için bir Linux. Ne istediğini kendi sözlerinle yazarsın, yardımcın Memo yapar. Sisteme dokunan her iş önce senin önüne gelir." "Hale is a Linux for desktops and laptops. You write what you want in your own words and your assistant, Memo, does it. Whatever touches the system comes before you first."}}</p>
+<div class="strip" aria-hidden="true"><i class="ring"></i><span id="typed">{{.T "Yazıcı takıldı, yeniden başlat" "The printer is stuck, restart it"}}</span><b></b></div>
+</section>
+
+<section class="ask" id="ask" aria-labelledby="ask-title">
+<div class="case">
+<p class="who">{{.T "Memo onayını istiyor." "Memo asks for your approval."}}</p>
+<h2 id="ask-title">{{.T "Yazdırma yeniden başlatılacak" "Printing will be restarted"}}</h2>
+<dl>
+<div><dt>{{.T "Ne değişecek" "What changes"}}</dt><dd>{{.T "Hizmet kapanıp yeniden açılır. Ayarları değişmez." "The service closes and opens again. Its settings stay the same."}}</dd></div>
+<div><dt>{{.T "Ne olacak" "What happens"}}</dt><dd>{{.T "Bekleyen işler birkaç saniye durur." "Waiting print jobs pause for a few seconds."}}</dd></div>
+<div><dt>{{.T "Kim istedi" "Who asked"}}</dt><dd>{{.T "Memo, senin sözünle: “Yazıcı takıldı, yeniden başlat”" "Memo, in your words: “The printer is stuck, restart it”"}}</dd></div>
+</dl>
+<p class="aside">{{.T "Gerçek ekran masaüstünün dışındadır. Programlar onu göremez, senin yerine tuşa da basamaz. Burada yalnızca bir denemesi var." "The real screen lies outside the desktop. Programs cannot see it, and they cannot press keys for you. This is only a try."}}</p>
+</div>
+<button type="button" id="hold" data-idle="{{.T "2 saniye basılı tut" "Hold for 2 seconds"}}" data-done="{{.T "Yeniden başlatıldı" "Restarted"}}" data-early="{{.T "Erken bıraktın, hiçbir şey değişmedi" "Let go too early, nothing changed"}}">
+<svg viewBox="0 0 200 200" aria-hidden="true"><circle class="disc" cx="100" cy="100" r="88"/><circle class="arc" cx="100" cy="100" r="92" pathLength="100"/></svg>
+<span id="hold-text" aria-live="polite">{{.T "2 saniye basılı tut" "Hold for 2 seconds"}}</span>
+</button>
+</section>
+
+<section class="view">
+<figure class="broad"><img src="/pictures/desktop-night-field.webp" width="1600" height="900" alt="{{.T "Gece masaüstünde komut alanı" "The command field on the night desktop"}}" loading="lazy">
+<figcaption><h2>{{.T "Her şey tek alandan" "Everything from one field"}}</h2><p>{{.T "Meta tuşuna bas ve yaz: uygulama, dosya, ayar ya da Memo'ya bir cümle. Terminal iyi, ama şart değil." "Press Meta and type: an app, a file, a setting, or a sentence for Memo. There is a good terminal, and you never need it."}}</p></figcaption></figure>
+<figure class="right"><img src="/pictures/memo-waiting.webp" width="1600" height="900" alt="{{.T "Memo onay beklerken açık duran halka" "The open ring while Memo waits for approval"}}" loading="lazy">
+<figcaption><h2>{{.T "Halka açıksa, sıra sende" "An open ring means it is your turn"}}</h2><p>{{.T "Yardımcının durumu hep aynı yerde durur. Her şey yolundaysa halka kapalıdır, seni bekleyen bir şey varsa açılır." "The state of the assistant is always in the same place. The ring is closed when all is well and opens when something waits for you."}}</p></figcaption></figure>
+<figure class="left"><img src="/pictures/hale-merkezi.webp" width="1600" height="900" alt="{{.T "Hale Merkezi" "Hale Center"}}" loading="lazy">
+<figcaption><h2>{{.T "Bütün olarak güncellenir" "Updated as a whole"}}</h2><p>{{.T "Yeni sürüm arkada hazırlanır, yeniden başlatınca devreye girer. Önceki sürüm bilgisayarda kalır, dönmek tek adımdır." "The next version is prepared in the background and starts with the next restart. The one before stays, and going back is one step."}}</p></figcaption></figure>
+</section>
+
+<section class="now">
+<h2>{{.T "Şu an neredeyiz" "Where it stands"}}</h2>
+<div>
+<p>{{.T "Sürüm <strong>0.1</strong> geliştiriliyor. Şimdiye kadar yalnızca sanal makinelerde denendi, indirilecek bir sürüm henüz yok." "Version <strong>0.1</strong> is in development. So far it has run in virtual machines only, and there is nothing to download yet."}}</p>
+<p>{{.T "En az 4 GB bellek ve 30 GB disk ister, 8 GB önerilir. 64 bit Intel ya da AMD işlemci gerekir." "It wants at least 4 GB of memory and 30 GB of disk; 8 GB is better. The processor has to be a 64-bit Intel or AMD."}}</p>
+<p class="ways"><a href="{{.Home}}docs/install/">{{.T "Kurulum nasıl olacak" "How installing works"}}</a><a href="{{.Home}}docs/building/">{{.T "Kendin derle" "Build it yourself"}}</a><a href="https://github.com/Hale-Linux">{{.T "Kaynak kodu" "The source"}}</a></p>
+</div>
+</section>
+
+<section class="index">
+<h2>{{.T "Belgeler" "Documents"}}</h2>
+<ul>{{range .Menu}}<li><a href="{{.URL}}">{{.Title}}</a></li>{{end}}</ul>
+</section>
+</main>
+{{template "foot" .}}
+<script src="/assets/home.js" defer data-lines="{{.T "Yazıcı takıldı, yeniden başlat|Akşam olunca ekranı koyulaştır|GIMP kurar mısın|Yarın 9'da dişçiyi hatırlat" "The printer is stuck, restart it|Make the screen darker in the evening|Can you install GIMP|Remind me of the dentist at 9 tomorrow"}}"></script>
+</body>
+</html>
