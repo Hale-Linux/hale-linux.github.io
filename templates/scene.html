@@ -1,0 +1,16 @@
+{{/* The desktop of Hale, rebuilt: the sheet above the line, as plasmoids and module in "desktop" draw it. */}}
+{{define "ring"}}<svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" pathLength="100"/><circle class="heavy" cx="20" cy="20" r="17.5" pathLength="100"/></svg>{{end}}
+
+{{define "glyphs"}}<svg class="glyphs" viewBox="0 0 64 24" aria-hidden="true"><path d="M3.6 12a8.4 8.4 0 1 0 16.8 0a8.4 8.4 0 1 0-16.8 0zM3.6 12h16.8M12 3.6c2.4 2.3 3.6 5.1 3.6 8.4s-1.2 6.1-3.6 8.4c-2.4-2.3-3.6-5.1-3.6-8.4s1.2-6.1 3.6-8.4zM43.4 7.2c0-.9.7-1.6 1.6-1.6h4.3l2.1 2.3H59c.9 0 1.6.7 1.6 1.6v7.9c0 .9-.7 1.6-1.6 1.6H45c-.9 0-1.6-.7-1.6-1.6z"/></svg>{{end}}
+
+{{define "sheet"}}<div class="sheet{{if .Asks}} waits{{end}}">
+<p class="wish">{{.Say .Ask}}</p>
+{{if .Step.TR}}<p class="step">{{if .Asks}}{{template "ring"}}{{end}}{{.Say .Step}}</p>{{end}}
+{{if .Asks}}<div class="needs"><p><strong>{{.T "Yazdırma yeniden başlatılacak" "Printing will be restarted"}}</strong></p><p>{{.Say .Answer}}</p>
+<p class="open"><span>{{.T "Ekranı aç" "Open the screen"}}</span> <span>{{.T "Vazgeç" "Cancel"}}</span></p></div>
+{{else}}<p class="answer">{{.Say .Answer}}</p>{{end}}
+<p class="field">{{template "ring"}}<span>{{if .Asks}}{{.T "Onayını bekliyor" "Waiting for you"}}{{else}}{{.T "Başka bir şey iste" "Ask for something else"}}{{end}}</span>{{template "glyphs"}}</p>
+</div>{{end}}
+
+{{define "screen"}}<span class="clock" aria-hidden="true">09:12</span><span class="flow" aria-hidden="true">{{.T "Akış" "Activity"}}</span>
+{{template "sheet" .}}{{end}}

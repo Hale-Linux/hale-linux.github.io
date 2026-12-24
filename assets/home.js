@@ -1,22 +1,31 @@
-// The two things that move on the front page: the field that types, and the ring that is held.
+// The two things that move on the front page: the desktop at the top, played once, and the ring that is held.
+// Without this script the desktop stands in its last state and says the same.
 "use strict";
-const lines = document.currentScript?.dataset.lines.split("|") ?? document.querySelector("script[data-lines]").dataset.lines.split("|");
-const typed = document.getElementById("typed");
 const wait = ms => new Promise(done => setTimeout(done, ms));
 
-async function type() {
-    for (let n = 1; ; n = (n + 1) % lines.length) {
-        await wait(3200);
-        typed.textContent = "";
-        for (const letter of lines[n]) {
-            typed.textContent += letter;
-            await wait(38 + Math.random() * 50);
-        }
+const stage = document.getElementById("stage"), typed = document.getElementById("typed"), again = document.getElementById("again");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+async function play() {
+    again.hidden = true;
+    typed.textContent = "";
+    stage.dataset.phase = "typing";
+    await wait(900);
+    for (const letter of stage.querySelector(".wish").textContent) {
+        typed.textContent += letter;
+        await wait(45 + Math.random() * 45);
     }
+    await wait(600);
+    typed.textContent = typed.dataset.work;
+    stage.dataset.phase = "working";
+    await wait(3600);
+    typed.textContent = typed.dataset.done;
+    stage.dataset.phase = "done";
+    again.hidden = false;
 }
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    type();
+if (!still.matches) {
+    play();
 }
+again.addEventListener("click", () => play().then(() => again.focus({preventScroll: true})));
 
 const hold = document.getElementById("hold"), text = document.getElementById("hold-text");
 let timer = 0;

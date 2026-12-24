@@ -4,54 +4,133 @@
 {{template "top" .}}
 <main id="main">
 
-<section class="sky">
-<div class="halo" aria-hidden="true"></div>
-<h1>{{.T "Söyle, yapsın.<br>Ama önce sorsun." "Say it, it is done.<br>But first, it asks."}}</h1>
-<p class="lead">{{.T "Hale, masaüstü ve dizüstü için bir Linux. Ne istediğini kendi sözlerinle yazarsın, yardımcın Memo yapar. Sisteme dokunan her iş önce senin önüne gelir." "Hale is a Linux for desktops and laptops. You write what you want in your own words and your assistant, Memo, does it. Whatever touches the system comes before you first."}}</p>
-<div class="strip" aria-hidden="true"><i class="ring"></i><span id="typed">{{.T "Yazıcı takıldı, yeniden başlat" "The printer is stuck, restart it"}}</span><b></b></div>
+<section class="hero">
+<div class="pitch">
+<h1>{{.T "Ne istediğini yaz,<br>bilgisayarın yapsın." "Write what you want.<br>Your computer does it."}}</h1>
+<p class="lead">{{.T "Hale, Windows gibi bir işletim sistemi: bilgisayarını açtığında karşına gelen şey. Farkı, içindeki yardımcı Memo. Uygulamayı o kurar, ayarı o bulur, takılan şeye o bakar. Riskli bir iş varsa önce sana sorar." "Hale is an operating system, like Windows: it’s what you see when you switch your computer on. The difference is Memo, the assistant inside. It installs the app, finds the setting and looks into what is stuck. If something is risky, it asks you first."}}</p>
+<div class="act">
+{{if .Release.Download}}<a class="button" href="{{.Release.Download}}">{{.T "Hale’yi indir" "Download Hale"}}</a><a href="#now">{{.T "Önce bunları bil" "Know this first"}}</a>
+{{else}}<a class="button" href="#moments">{{.T "Neler yapabildiğini gör" "See what it can do"}}</a><p>{{.T "Henüz indirilemiyor, ilk sürüm hazırlanıyor." "Not ready to download yet, the first version is in preparation."}} <a href="#now">{{.T "Son durum" "Where it stands"}}</a></p>{{end}}
+</div>
+</div>
+<figure class="stage" id="stage">
+<figcaption class="sr">{{.T "Hale’nin masaüstü. Yazı alanına “Bana Chrome kurar mısın?” yazılıyor. Memo uygulamayı kuruyor ve “Chrome kuruldu” diye haber veriyor." "The desktop of Hale. Someone writes “Can you install Chrome for me?” into the field. Memo installs the app and reports that Chrome is ready."}}</figcaption>
+<svg class="halo" viewBox="0 0 400 400" aria-hidden="true"><circle class="blur" cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="180"/><circle class="heavy" cx="200" cy="200" r="180" pathLength="100"/></svg>
+<div class="sheet" aria-hidden="true">
+<p class="wish">{{.T "Bana Chrome kurar mısın?" "Can you install Chrome for me?"}}</p>
+<p class="step">{{template "ring"}}<span class="now-does">{{.T "Uygulama kuruyor" "Installing an app"}}</span><span class="has-done">{{.T "Uygulamayı kurdu" "Installed an app"}}</span></p>
+<p class="answer">{{.T "Chrome kuruldu. Buraya “Chrome” yazınca açılır." "Chrome is installed. Type “Chrome” here to open it."}}</p>
+<p class="field">{{template "ring"}}<span id="typed" data-work="{{.T "Çalışıyor" "Working"}}" data-done="{{.T "Başka bir şey iste" "Ask for something else"}}">{{.T "Başka bir şey iste" "Ask for something else"}}</span>{{template "glyphs"}}</p>
+</div>
+</figure>
+<button type="button" class="again" id="again" hidden>{{.T "Yeniden göster" "Show it again"}}</button>
 </section>
 
-<section class="ask" id="ask" aria-labelledby="ask-title">
+<section class="moments" id="moments">
+<h2>{{.T "Derdini kendi sözlerinle anlat" "Ask the way you would ask a friend"}}</h2>
+<div class="pick">
+<fieldset>
+<legend>{{.T "Birini seç, ekranda ne olduğuna bak." "Pick one and see what happens on the screen."}}</legend>
+{{range $i, $m := .Moments}}<input type="radio" name="moment" id="pick-{{$m.ID}}"{{if not $i}} checked{{end}}><label for="pick-{{$m.ID}}">{{$.Say $m.Ask}}</label>
+{{end}}</fieldset>
+<div class="screens" aria-live="polite">
+{{range .Moments}}<article class="moment is-{{.ID}}">
+<div class="screen{{if eq .ID "dark"}} day{{end}}">{{template "screen" ($.With .)}}</div>
+{{if eq .ID "dark"}}<div class="screen night" aria-hidden="true">{{template "screen" ($.With .)}}</div>{{end}}
+<p class="note">{{$.Say .Note}}</p>
+</article>
+{{end}}</div>
+</div>
+</section>
+
+<section class="ask" id="ask">
+<h2>{{.T "Önemli işlerde son söz senin" "When it matters, you decide"}}</h2>
+<dl class="levels">
+<div><dt>{{.T "Kendi yapar" "It just does it"}}</dt><dd>{{.T "Uygulama kurup kaldırmak; sesi, ekranı, görünümü değiştirmek." "Installing and removing apps; changing the sound, the display, the look."}}</dd></div>
+<div><dt>{{.T "Önce sorar" "It asks first"}}</dt><dd>{{.T "Bilgisayarın geneline dokunan işler. İzin vermek için Enter’ı iki saniye basılı tutarsın." "Things that touch the whole computer. To allow them, you hold Enter for two seconds."}}</dd></div>
+<div><dt>{{.T "Parolanı ister" "It needs your password"}}</dt><dd>{{.T "Geri alınamayan ya da bilgisayarının korumasını azaltan işler." "Things that cannot be undone, or that would make the computer less safe."}}</dd></div>
+</dl>
+<div class="try">
 <div class="case">
-<p class="who">{{.T "Memo onayını istiyor." "Memo asks for your approval."}}</p>
-<h2 id="ask-title">{{.T "Yazdırma yeniden başlatılacak" "Printing will be restarted"}}</h2>
+<p>{{.T "Memo onayını istiyor." "Memo asks for your approval."}}</p>
+<h3>{{.T "Yazdırma yeniden başlatılacak" "Printing will be restarted"}}</h3>
 <dl>
-<div><dt>{{.T "Ne değişecek" "What changes"}}</dt><dd>{{.T "Hizmet kapanıp yeniden açılır. Ayarları değişmez." "The service closes and opens again. Its settings stay the same."}}</dd></div>
-<div><dt>{{.T "Ne olacak" "What happens"}}</dt><dd>{{.T "Bekleyen işler birkaç saniye durur." "Waiting print jobs pause for a few seconds."}}</dd></div>
+<div><dt>{{.T "Ne olacak" "What happens"}}</dt><dd>{{.T "Bekleyen yazdırma işleri birkaç saniye durur." "Waiting print jobs pause for a few seconds."}}</dd></div>
 <div><dt>{{.T "Kim istedi" "Who asked"}}</dt><dd>{{.T "Memo, senin sözünle: “Yazıcı takıldı, yeniden başlat”" "Memo, in your words: “The printer is stuck, restart it”"}}</dd></div>
 </dl>
-<p class="aside">{{.T "Gerçek ekran masaüstünün dışındadır. Programlar onu göremez, senin yerine tuşa da basamaz. Burada yalnızca bir denemesi var." "The real screen lies outside the desktop. Programs cannot see it, and they cannot press keys for you. This is only a try."}}</p>
+<p class="aside">{{.T "Onay ekranı böyle görünür ve masaüstünden ayrıdır: programlar onu göremez, senin yerine tuşa basamaz. Buradaki yalnızca bir deneme." "This is what the approval screen looks like. It is separate from the desktop: programs cannot see it or press keys for you. The one here is only for trying."}}</p>
 </div>
-<button type="button" id="hold" data-idle="{{.T "2 saniye basılı tut" "Hold for 2 seconds"}}" data-done="{{.T "Yeniden başlatıldı" "Restarted"}}" data-early="{{.T "Erken bıraktın, hiçbir şey değişmedi" "Let go too early, nothing changed"}}">
+<button type="button" id="hold" data-idle="{{.T "2 saniye basılı tut" "Hold for 2 seconds"}}" data-done="{{.T "İzin verdin" "You allowed it"}}" data-early="{{.T "Erken bıraktın, hiçbir şey değişmedi" "Let go too early, nothing changed"}}">
 <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="disc" cx="100" cy="100" r="88"/><circle class="arc" cx="100" cy="100" r="92" pathLength="100"/></svg>
 <span id="hold-text" aria-live="polite">{{.T "2 saniye basılı tut" "Hold for 2 seconds"}}</span>
 </button>
+</div>
+<p class="off">{{.T "Memo’nun sisteme erişimini istediğin an tek düğmeyle kapatabilirsin." "One switch takes away Memo’s access to the system, whenever you want."}}</p>
 </section>
 
-<section class="view">
-<figure class="broad"><img src="/pictures/desktop-night-field.webp" width="1600" height="900" alt="{{.T "Gece masaüstünde komut alanı" "The command field on the night desktop"}}" loading="lazy">
-<figcaption><h2>{{.T "Her şey tek alandan" "Everything from one field"}}</h2><p>{{.T "Meta tuşuna bas ve yaz: uygulama, dosya, ayar ya da Memo'ya bir cümle. Terminal iyi, ama şart değil." "Press Meta and type: an app, a file, a setting, or a sentence for Memo. There is a good terminal, and you never need it."}}</p></figcaption></figure>
-<figure class="right"><img src="/pictures/memo-waiting.webp" width="1600" height="900" alt="{{.T "Memo onay beklerken açık duran halka" "The open ring while Memo waits for approval"}}" loading="lazy">
-<figcaption><h2>{{.T "Halka açıksa, sıra sende" "An open ring means it is your turn"}}</h2><p>{{.T "Yardımcının durumu hep aynı yerde durur. Her şey yolundaysa halka kapalıdır, seni bekleyen bir şey varsa açılır." "The state of the assistant is always in the same place. The ring is closed when all is well and opens when something waits for you."}}</p></figcaption></figure>
-<figure class="left"><img src="/pictures/hale-merkezi.webp" width="1600" height="900" alt="{{.T "Hale Merkezi" "Hale Center"}}" loading="lazy">
-<figcaption><h2>{{.T "Bütün olarak güncellenir" "Updated as a whole"}}</h2><p>{{.T "Yeni sürüm arkada hazırlanır, yeniden başlatınca devreye girer. Önceki sürüm bilgisayarda kalır, dönmek tek adımdır." "The next version is prepared in the background and starts with the next restart. The one before stays, and going back is one step."}}</p></figcaption></figure>
+<section class="desk-view">
+<div><h2>{{.T "Masaüstünde tek bir çizgi" "One line, and nothing in the way"}}</h2>
+<p>{{.T "Saat, uygulamaların ve yazı alanı ekranın altındaki çizgide durur. Bir uygulamayı, dosyayı ya da ayarı ararken de Memo’dan bir şey isterken de aynı yere yazarsın." "The clock, your apps and the field you write in sit on a line at the bottom of the screen. Whether you look for an app, a file or a setting, or want something from Memo, you write in the same place."}}</p></div>
+<figure class="by-day"><img src="/assets/scenes/desk-day.webp" width="1600" height="900" loading="lazy" alt="{{.T "Hale’nin gündüz masaüstü: açık bir gökyüzü, ince bronz bir halka, altta tek çizgi" "Hale’s desktop by day: a pale sky, a thin bronze ring, one line at the bottom"}}"><figcaption>{{.T "Gündüz" "By day"}}</figcaption></figure>
+<figure class="by-night"><img src="/assets/scenes/desk-night.webp" width="1600" height="810" loading="lazy" alt="{{.T "Gece masaüstü: koyu gökyüzünde parlayan halka, çizgide “Çalışıyor, Uygulama kuruyor” yazısı" "The desktop by night: a glowing ring on a dark sky, and the line says in Turkish that Memo is installing an app"}}"><figcaption>{{.T "Gece, Memo bir uygulama kurarken" "By night, while Memo installs an app"}}</figcaption></figure>
+<p class="real">{{.T "İkisi de Hale’nin kendi ekran görüntüsü." "Both are real pictures of Hale, set to Turkish here. It speaks English too."}}</p>
 </section>
 
-<section class="now">
-<h2>{{.T "Şu an neredeyiz" "Where it stands"}}</h2>
+<section class="fresh">
+<h2>{{.T "Güncellemeler işini bölmez" "Updates don’t interrupt you"}}</h2>
+<ol>
+<li>{{template "ring"}}<h3>{{.T "Sen çalışırken hazırlanır" "Prepared while you work"}}</h3><p>{{.T "Yeni sürüm arka planda iner. Açık olan hiçbir şey kapanmaz." "The new version downloads in the background. Nothing you have open is closed."}}</p></li>
+<li>{{template "ring"}}<h3>{{.T "Yeniden başlatınca geçersin" "In place after a restart"}}</h3><p>{{.T "Ne zaman yeniden başlatacağına sen karar verirsin." "When you restart is up to you."}}</p></li>
+<li>{{template "ring"}}<h3>{{.T "Beğenmezsen geri dönersin" "One step back if you need it"}}</h3><p>{{.T "Önceki sürüm bilgisayarda durur. Geri dönsen de dosyaların ve uygulamaların yerinde kalır." "The version before stays on the computer. Going back leaves your files and apps where they are."}}</p></li>
+</ol>
+{{if not .Release.Updates}}<p class="yet">{{.T "Bu yol hazır ve denendi. Herkese açık ilk güncelleme ise henüz yayımlanmadı." "This is built and has been tested. The first public update has not been published yet."}}</p>
+{{end}}</section>
+
+{{template "later" .}}
+
+<section class="who">
+<h2>{{.T "Hale kimin için?" "Who is it for?"}}</h2>
+<div><h3>{{.T "Sana göre" "It’s for you if"}}</h3>
+<ul>
+<li>{{.T "Bilgisayarı kullanmak istiyorsun, onunla uğraşmak değil." "you want to use a computer, not look after one."}}</li>
+<li>{{.T "İnternet, yazışma, belge, müzik, film ve fotoğraf için bir bilgisayar arıyorsun." "you need it for the web, messages, documents, music, films and photos."}}</li>
+<li>{{.T "Belleği az bir bilgisayarın var. 4 GB ile çalışır, 8 GB önerilir." "your computer has little memory. 4 GB is enough to run, 8 GB is better."}}</li>
+<li>{{.T "Daha önce hiç Linux kullanmadın. Bilmen gereken bir şey yok." "you have never used Linux. There is nothing you need to know first."}}</li>
+</ul></div>
+<div><h3>{{.T "Şimdilik sana göre değil" "It’s not for you yet if"}}</h3>
+<ul>
+<li>{{.T "Hemen bugün, her gün kullanacağın bir sistem arıyorsun. Hale daha deneniyor." "you need something to rely on today. Hale is still being tested."}}</li>
+<li>{{.T "İşin yalnızca Windows’ta çalışan bir programa bağlı." "your work depends on a program that only runs on Windows."}}</li>
+<li>{{.T "Apple işlemcili bir Mac kullanıyorsun. Hale Intel ya da AMD işlemci ister." "you have a Mac with an Apple chip. Hale needs an Intel or AMD processor."}}</li>
+</ul></div>
+</section>
+
+<section class="questions" id="questions">
+<h2>{{.T "Aklına takılanlar" "What you may be wondering"}}</h2>
+<div>{{range .Questions}}<details><summary><h3>{{$.Say .Ask}}</h3></summary><p>{{$.Say .Answer}}</p></details>
+{{end}}</div>
+</section>
+
+<section class="now" id="now">
+<h2>{{.T "Şu an neredeyiz?" "Where does it stand?"}}</h2>
 <div>
-<p>{{.T "Sürüm <strong>0.1</strong> geliştiriliyor. Şimdiye kadar yalnızca sanal makinelerde denendi, indirilecek bir sürüm henüz yok." "Version <strong>0.1</strong> is in development. So far it has run in virtual machines only, and there is nothing to download yet."}}</p>
-<p>{{.T "En az 4 GB bellek ve 30 GB disk ister, 8 GB önerilir. 64 bit Intel ya da AMD işlemci gerekir." "It wants at least 4 GB of memory and 30 GB of disk; 8 GB is better. The processor has to be a 64-bit Intel or AMD."}}</p>
-<p class="ways"><a href="{{.Home}}docs/install/">{{.T "Kurulum nasıl olacak" "How installing works"}}</a><a href="{{.Home}}docs/building/">{{.T "Kendin derle" "Build it yourself"}}</a><a href="https://github.com/Hale-Linux">{{.T "Kaynak kodu" "The source"}}</a></p>
+<dl>
+<div class="is-on"><dt>{{template "ring"}}{{.T "Sistem" "The system"}}</dt><dd>{{.T "Kuruluyor ve çalışıyor, ama şimdiye kadar yalnızca sanal makinede, yani başka bir bilgisayarın içindeki deneme ortamında." "It installs and runs, but so far only in virtual machines, which are test computers inside another computer."}}</dd></div>
+<div{{if .Release.Download}} class="is-on"{{end}}><dt>{{template "ring"}}{{.T "İndirme" "Download"}}</dt><dd>{{if .Release.Download}}{{.T "Sürüm" "Version"}} {{.Release.Version}} {{.T "hazır." "is ready."}} <a href="{{.Release.Download}}">{{.T "Hale’yi indir" "Download Hale"}}</a>{{else}}{{.T "Sürüm" "Version"}} {{.Release.Version}} {{.T "hazırlanıyor. Hazır olunca düğmesi bu sayfada olacak." "is in preparation. The button will be on this page when it is ready."}}{{end}}</dd></div>
+<div{{if .Release.Updates}} class="is-on"{{end}}><dt>{{template "ring"}}{{.T "Güncellemeler" "Updates"}}</dt><dd>{{if .Release.Updates}}{{.T "Yayında. Kurulu bilgisayarlara kendiliğinden gelir." "They are out, and reach installed computers by themselves."}}{{else}}{{.T "İlk güncelleme hazırlanıyor, henüz yayımlanmadı." "The first one is in preparation and has not been published yet."}}{{end}}</dd></div>
+<div><dt>{{template "ring"}}{{.T "Gerçek bilgisayarlar" "Real computers"}}</dt><dd>{{.T "Sırada. O zamana kadar Hale’yi dosyalarına ihtiyacın olan bir bilgisayara kurma." "Next. Until then, do not install Hale on a computer whose files you need."}}</dd></div>
+</dl>
+<p>{{.T "Bilgisayarında en az 4 GB bellek (önerilen 8 GB), 30 GB boş disk ve 64 bit Intel ya da AMD işlemci olmalı." "Your computer needs at least 4 GB of memory (8 GB is better), 30 GB of disk space and a 64-bit Intel or AMD processor."}}</p>
 </div>
 </section>
 
 <section class="index">
-<h2>{{.T "Belgeler" "Documents"}}</h2>
-<ul>{{range .Menu}}<li><a href="{{.URL}}">{{.Title}}</a></li>{{end}}</ul>
+<h2>{{.T "Daha fazlası" "Read more"}}</h2>
+<ul>{{range slice .Menu 0 5}}<li><a href="{{.URL}}">{{.Title}}</a></li>{{end}}
+<li><a href="{{.Home}}docs/architecture/">{{.T "İçini merak edenlere" "For those who want to look inside"}}</a></li></ul>
 </section>
 </main>
 {{template "foot" .}}
-<script src="/assets/home.js" defer data-lines="{{.T "Yazıcı takıldı, yeniden başlat|Akşam olunca ekranı koyulaştır|GIMP kurar mısın|Yarın 9'da dişçiyi hatırlat" "The printer is stuck, restart it|Make the screen darker in the evening|Can you install GIMP|Remind me of the dentist at 9 tomorrow"}}"></script>
+<script src="/assets/home.js" defer></script>
 </body>
 </html>

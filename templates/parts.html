@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{if .Title}}{{.Title}} · Hale{{else}}{{.T "Hale: önce sana soran bir Linux" "Hale: a Linux that asks you first"}}{{end}}</title>
-<meta name="description" content="{{if .About}}{{.About}}{{else}}{{.T "Ne istediğini kendi sözlerinle yazarsın, yardımcın yapar. Sisteme dokunan her iş önce sana sorulur." "Say what you want in your own words and the assistant does it. Whatever touches the system is put to you first."}}{{end}}">
+<title>{{if .Title}}{{.Title}} · Hale{{else}}{{.T "Hale: ne istediğini yaz, bilgisayarın yapsın" "Hale: write what you want, your computer does it"}}{{end}}</title>
+<meta name="description" content="{{if .About}}{{.About}}{{else}}{{.T "Hale, içinde yardımcısı olan bir işletim sistemi. Uygulama kurmak, ayar değiştirmek, takılan bir şeyi düzeltmek için ne istediğini yazarsın. Riskli işlerde önce sana sorar." "Hale is an operating system with an assistant inside. To install an app, change a setting or fix what is stuck, you write what you want. If something is risky, it asks you first."}}{{end}}">
 <meta name="theme-color" content="#1A1C1F" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#E3E6E6" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="/assets/hale.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/schibsted-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+{{if and .Other (not .Title)}}<link rel="stylesheet" href="/assets/home.css">{{end}}
 {{if .Other}}<link rel="alternate" hreflang="{{if eq .Lang "tr"}}en{{else}}tr{{end}}" href="{{.Other}}">{{end}}
 </head>{{end}}
 

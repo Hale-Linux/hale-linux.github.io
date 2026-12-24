@@ -1,0 +1,9 @@
+{{/* What is being built. Nothing here reaches the page before its switch in release.go is on. */}}
+{{define "later"}}{{if .Release.More}}<section class="later" id="later">
+<h2>{{.T "Bilgisayarın sana benzesin" "Make the computer yours"}}</h2>
+<ul>
+{{if .Release.Design}}<li><h3>{{.T "Görünümü konuşarak değiştir" "Change the look by asking"}}</h3><p>{{.T "Nasıl bir masaüstü istediğini anlat ya da beğendiğin bir ekranın resmini ver. Sevmezsen tek adımda eskisine dön." "Describe the desktop you want, or give a picture of one you like. If you change your mind, one step takes you back."}}</p></li>{{end}}
+{{if .Release.Panel}}<li><h3>{{.T "Memo yanında dursun" "Keep Memo at your side"}}</h3><p>{{.T "Memo ekranın solunda açılır, sen işine devam ederken sohbet orada kalır." "Memo opens on the left of the screen, and the conversation stays there while you go on working."}}</p></li>{{end}}
+{{if .Release.Apps}}<li><h3>{{.T "Hale’nin küçük uygulamaları" "Hale’s own small apps"}}</h3><p>{{.T "Günlük işler için, tek bir şeyi kolay yapan uygulamalar." "Apps for everyday chores, each of which makes one thing easy."}}</p></li>{{end}}
+</ul>
+</section>{{end}}{{end}}
