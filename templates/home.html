@@ -59,7 +59,7 @@
 </section>
 
 <section class="get" id="get">
-<h2><span>Hale</span> <span class="num">{{.Release.Version}}</span>{{with .Release.Stage}} <span class="stage-tag">{{.}}</span>{{end}}</h2>
+<h2><span>Hale</span> <span class="num" data-newest>{{.Release.Version}}</span>{{with .Release.Stage}} <span class="stage-tag">{{.}}</span>{{end}}</h2>
 <div>
 {{template "get" .}}
 <dl>
@@ -67,8 +67,8 @@
 <div><dt>Disk</dt><dd>30 GB</dd></div>
 <div><dt>{{.T "İşlemci" "Processor"}}</dt><dd>{{.T "64 bit Intel ya da AMD" "64-bit Intel or AMD"}}</dd></div>
 </dl>
-<p>{{.T "ISO’yu bir USB belleğe yaz, bilgisayarı ondan başlat, soruları yanıtla. Kurmadan önce dosyalarını yedekle." "Write the ISO to a USB stick, start the computer from it and answer the questions. Back up your files first."}} <a href="{{.Home}}docs/install/">{{.T "Adım adım kurulum" "Installing, step by step"}}</a></p>
-{{if .Release.Download}}<details class="sum"><summary>SHA-256</summary><code>{{.Release.Sum}}</code></details>{{end}}
+<p>{{.T "ISO’yu bir USB belleğe yaz, bilgisayarı ondan başlat, soruları yanıtla. İnternet varsa en yeni sürüm kurulur. Kurmadan önce dosyalarını yedekle." "Write the ISO to a USB stick, start the computer from it and answer the questions. With internet it installs the newest version. Back up your files first."}} <a href="{{.Home}}docs/install/">{{.T "Adım adım kurulum" "Installing, step by step"}}</a></p>
+{{if .Release.Download}}<details class="sum"><summary>SHA-256, {{.Release.File}}</summary><code>{{.Release.Sum}}</code></details>{{end}}
 </div>
 </section>
 

@@ -13,9 +13,10 @@
 {{if and .Other (not .Title)}}<link rel="stylesheet" href="/assets/home.css">{{end}}
 {{if .Other}}<link rel="alternate" hreflang="{{if eq .Lang "tr"}}en{{else}}tr{{end}}" href="{{.Other}}">{{end}}
 <script>try{var l=sessionStorage.getItem("look");if(l)document.documentElement.dataset.look=l}catch(e){}</script>
+<script src="/assets/version.js" defer></script>
 </head>{{end}}
 
-{{define "version"}}{{.Release.Version}}{{with .Release.Stage}} <b>{{.}}</b>{{end}}{{end}}
+{{define "version"}}<span data-newest>{{.Release.Version}}</span>{{with .Release.Stage}} <b>{{.}}</b>{{end}}{{end}}
 
 {{define "ring"}}<svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>{{end}}
 

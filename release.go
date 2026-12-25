@@ -1,7 +1,10 @@
 package main
 
-// release is what can be had today. It is the only place to change when something comes out:
-// the version, the button and the size on every page come from here.
+import "path"
+
+// release is the medium that can be had today. It is the only place to change when a new one comes out:
+// the version, the button and the size on every page come from here. A newer Hale needs no change:
+// assets/version.js puts its number in the place of this one.
 var release = Release{
 	Version:  "0.2.2",
 	Stage:    "beta",
@@ -20,3 +23,6 @@ type Release struct {
 	Size     words
 	Sum      string // SHA-256 of the medium
 }
+
+// File is the name of the medium. It has a number of its own, which can be older than the newest Hale.
+func (r Release) File() string { return path.Base(r.Download) }
