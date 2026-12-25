@@ -83,5 +83,5 @@
 </body>
 </html>
 
-{{define "get"}}<div class="act">{{if .Release.Download}}<a class="button" href="{{.Release.Download}}"{{with .Release.Own}} data-own="{{.}}"{{end}}>{{.T "Hale’yi indir" "Download Hale"}}</a>{{else}}<a class="button" href="{{.Home}}docs/install/">{{.T "Kurulumu oku" "Read how to install"}}</a>{{end}}
-<p>{{.T "Sürüm" "Version"}} {{template "version" .}}{{if .Release.Download}}<br>ISO, {{.Say .Release.Size}}{{end}}<br>{{.T "Ücretsiz, açık kaynak" "Free and open source"}}{{if .Release.Own}}<span class="cut" hidden>{{.T "İndirme başlamazsa bir daha dene: bazı ağlar bu adresi ara ara kesiyor." "If the download does not start, try again: some networks cut this address now and then."}}</span>{{end}}</p></div>{{end}}
+{{define "get"}}<div class="act">{{if .Release.Download}}<a class="button" href="{{.Release.Download}}">{{.T "Hale’yi indir" "Download Hale"}}</a>{{else}}<a class="button" href="{{.Home}}docs/install/">{{.T "Kurulumu oku" "Read how to install"}}</a>{{end}}
+<p>{{.T "Sürüm" "Version"}} {{template "version" .}}{{if .Release.Download}}<br>ISO, {{.Say .Release.Size}}{{end}}<br>{{.T "Ücretsiz, açık kaynak" "Free and open source"}}</p></div>{{end}}

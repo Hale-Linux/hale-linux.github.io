@@ -117,7 +117,7 @@ func front(t *testing.T, r Release) map[string]string {
 
 // The version stands on the page with its label, and the button only when there is something to download.
 func TestRelease(t *testing.T) {
-	const medium, own = "https://example.org/hale.iso", "https://hale.example.org/hale.iso"
+	const medium = "https://example.org/hale.iso"
 	for lang, text := range front(t, Release{Version: "9.9"}) {
 		if strings.Contains(text, medium) || strings.Contains(text, "SHA-256") {
 			t.Errorf("%s: the page offers what is not out", lang)
@@ -135,17 +135,6 @@ func TestRelease(t *testing.T) {
 		}
 		if !strings.Contains(text, "SHA-256, hale.iso<") {
 			t.Errorf("%s: the sum does not say of which file it is", lang)
-		}
-		if strings.Contains(text, "data-own") || strings.Contains(text, `class="cut"`) {
-			t.Errorf("%s: a second address nobody gave", lang)
-		}
-	}
-	for lang, text := range front(t, Release{Version: "9.9", Download: medium, Own: own}) {
-		if n := strings.Count(text, `href="`+medium+`" data-own="`+own+`"`); n != 2 {
-			t.Errorf("%s: %d links know both addresses, want 2", lang, n)
-		}
-		if n := strings.Count(text, `<span class="cut" hidden>`); n != 2 {
-			t.Errorf("%s: %d times a word about networks that cut the first address, want 2", lang, n)
 		}
 	}
 }
