@@ -1,6 +1,6 @@
 # The website of Hale
 
-https://hale-linux.github.io, in English and Turkish.
+https://hale.memocpp.com, in English and Turkish.
 
 The front page is `templates/home.html`; its sentences and questions are in `content.go`. It can wear Hale's ready
 designs: the colours are in `assets/looks.css`, taken from the repository

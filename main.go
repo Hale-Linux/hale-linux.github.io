@@ -6,6 +6,7 @@ package main
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"flag"
 	"fmt"
 	"html/template"
@@ -77,7 +78,7 @@ func build(docs, out string) error {
 	if err := os.RemoveAll(out); err != nil {
 		return err
 	}
-	pages, err := template.ParseGlob("templates/*.html")
+	pages, err := template.New("").Funcs(template.FuncMap{"asset": asset}).ParseGlob("templates/*.html")
 	if err != nil {
 		return err
 	}
@@ -123,6 +124,13 @@ func build(docs, out string) error {
 		return err
 	}
 	return os.CopyFS(filepath.Join(out, "pictures"), pictures)
+}
+
+// asset is the address of a style sheet or a script. It changes with what is in the file: browsers and the
+// servers before the site keep an old one for hours, and would show the new page with it.
+func asset(name string) (string, error) {
+	raw, err := os.ReadFile(filepath.Join("assets", name))
+	return fmt.Sprintf("/assets/%s?v=%.4x", name, sha256.Sum256(raw)), err
 }
 
 func other(base string) string {

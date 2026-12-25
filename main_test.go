@@ -1,6 +1,8 @@
 package main
 
 import (
+	"crypto/sha256"
+	"fmt"
 	"io/fs"
 	"net/url"
 	"os"
@@ -51,6 +53,7 @@ func TestNothingIsBroken(t *testing.T) {
 	for p, text := range pages {
 		for _, m := range link.FindAllStringSubmatch(text, -1) {
 			to, anchor, _ := strings.Cut(m[1], "#")
+			to, _, _ = strings.Cut(to, "?")
 			if strings.Contains(m[1], "://") {
 				continue
 			}
@@ -136,6 +139,29 @@ func TestRelease(t *testing.T) {
 		if !strings.Contains(text, "SHA-256, hale.iso<") {
 			t.Errorf("%s: the sum does not say of which file it is", lang)
 		}
+	}
+}
+
+// A page never comes with the style sheet or the script of the one before it.
+func TestNewFilesHaveNewAddresses(t *testing.T) {
+	file, named := regexp.MustCompile(`"/assets/([a-z]+\.(?:css|js))([^"]*)"`), 0
+	for lang, text := range front(t, release) {
+		for _, m := range file.FindAllStringSubmatch(text, -1) {
+			raw, err := os.ReadFile("assets/" + m[1])
+			if err != nil {
+				t.Fatal(err)
+			}
+			if want := fmt.Sprintf("?v=%.4x", sha256.Sum256(raw)); m[2] != want {
+				t.Errorf("%s: %s has %q behind its name, want %q", lang, m[1], m[2], want)
+			}
+			named++
+		}
+	}
+	if named != 10 {
+		t.Errorf("%d style sheets and scripts on the two front pages, want 10", named)
+	}
+	if _, err := asset("nothing.css"); err == nil {
+		t.Error("a file that is not there has an address")
 	}
 }
 
