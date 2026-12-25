@@ -9,7 +9,6 @@ var release = Release{
 	Version:  "0.2.2",
 	Stage:    "beta",
 	Download: "https://pub-9fe0b9f8fe914821bce89027b3e02a00.r2.dev/hale-0.2.2.iso",
-	Own:      "https://hale.memocpp.com/hale-0.2.2.iso",
 	Size:     words{"2,00 GB", "2.00 GB"},
 	Sum:      "6a59b9a9b715382c8e7f608dfcd3eb8d42e46a6e67dc119502630545199f68a3",
 }
