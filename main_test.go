@@ -174,6 +174,9 @@ func TestFrontPage(t *testing.T) {
 		if strings.Contains(text, "{home}") {
 			t.Errorf("%s: a link was not filled in", lang)
 		}
+		if !strings.Contains(text, `if(location.protocol=="http:"&&location.hostname=="hale.memocpp.com")location.replace("https"+location.href.slice(4))`) {
+			t.Errorf("%s: who comes from the old address stays without https", lang)
+		}
 		if m := outside.FindString(text); m != "" {
 			t.Errorf("%s: asks another server: %s", lang, m)
 		}
