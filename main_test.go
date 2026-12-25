@@ -136,6 +136,9 @@ func TestRelease(t *testing.T) {
 		if !strings.Contains(text, "<span data-newest>9.9</span> <b>beta</b>") || !strings.Contains(text, "abc123") {
 			t.Errorf("%s: the version, its label or the sum is missing", lang)
 		}
+		if n := strings.Count(text, "<p>ISO 9.9 <b>beta</b>, "); n != 2 {
+			t.Errorf("%s: the button says %d times which medium it fetches, want 2", lang, n)
+		}
 		if !strings.Contains(text, "SHA-256, hale.iso<") {
 			t.Errorf("%s: the sum does not say of which file it is", lang)
 		}

@@ -84,4 +84,4 @@
 </html>
 
 {{define "get"}}<div class="act">{{if .Release.Download}}<a class="button" href="{{.Release.Download}}">{{.T "Hale’yi indir" "Download Hale"}}</a>{{else}}<a class="button" href="{{.Home}}docs/install/">{{.T "Kurulumu oku" "Read how to install"}}</a>{{end}}
-<p>{{.T "Sürüm" "Version"}} {{template "version" .}}{{if .Release.Download}}<br>ISO, {{.Say .Release.Size}}{{end}}<br>{{.T "Ücretsiz, açık kaynak" "Free and open source"}}</p></div>{{end}}
+<p>{{if .Release.Download}}ISO {{.Release.Version}}{{with .Release.Stage}} <b>{{.}}</b>{{end}}, {{.Say .Release.Size}}<br>{{.T "İnternetle kurunca" "With internet it installs"}} <span data-newest>{{.Release.Version}}</span>{{.T " kurulur" ""}}{{else}}{{.T "Sürüm" "Version"}} {{template "version" .}}{{end}}<br>{{.T "Ücretsiz, açık kaynak" "Free and open source"}}</p></div>{{end}}
